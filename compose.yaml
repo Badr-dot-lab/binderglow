@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports: ['127.0.0.1:8787:8787']
+    volumes:
+      - cardvestra-data:/app/data
+      - cardvestra-backups:/app/backups
+    restart: unless-stopped
+volumes:
+  cardvestra-data:
+  cardvestra-backups:

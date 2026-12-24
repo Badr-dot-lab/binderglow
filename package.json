@@ -1,0 +1,19 @@
+{
+  "name": "cardvestra",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/local.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check src/worker.mjs && node --check public/app.js",
+    "dev": "node scripts/local.mjs",
+    "refresh-prices": "node scripts/refresh-prices.mjs",
+    "backup": "node scripts/backup.mjs"
+  },
+  "license": "Apache-2.0"
+}

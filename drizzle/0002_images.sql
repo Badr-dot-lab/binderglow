@@ -1,0 +1,1 @@
+CREATE TABLE item_images (item_id TEXT NOT NULL REFERENCES collection(id) ON DELETE CASCADE, user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, side TEXT NOT NULL CHECK(side IN ('front','back')), object_key TEXT NOT NULL UNIQUE, content_type TEXT NOT NULL, size INTEGER NOT NULL CHECK(size BETWEEN 1 AND 2097152), created_at TEXT NOT NULL, PRIMARY KEY(item_id,side));

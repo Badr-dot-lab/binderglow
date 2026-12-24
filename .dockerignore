@@ -1,0 +1,7 @@
+.git
+node_modules
+.env*
+data
+backups
+dist
+src/assets.mjs

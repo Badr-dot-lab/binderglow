@@ -1,0 +1,1 @@
+CREATE TABLE portfolio_snapshots (user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE, currency TEXT NOT NULL, observed_at TEXT NOT NULL, amount REAL NOT NULL, valued_count INTEGER NOT NULL, missing_count INTEGER NOT NULL, PRIMARY KEY(user_id,currency,observed_at));

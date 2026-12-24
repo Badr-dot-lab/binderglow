@@ -1,0 +1,10 @@
+node_modules/
+dist/
+src/assets.mjs
+data/
+backups/
+*.sqlite*
+.env
+.env.local
+playwright-report/
+test-results/

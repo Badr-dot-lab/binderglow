@@ -1,0 +1,25 @@
+# Abnahme-Status v0.2 und Launch-Blocker
+
+## Funktionsumfang, der tatsächlich implementiert ist
+
+- 12 TCGs fokussiert, 11 Live-Kataloge. Pokémon/Magic/Yu-Gi-Oh! plus 8 echte Cardmarket-Produkt-/Preisadapter. Union Arena manuell mangels freigegebenem Schlüssel. Alte Sammlungsdaten bleiben erhalten.
+- Tatsächliche lokale OCR: gepinnter Open-Source-WASM-Kern und Modell im Browser. Testbild korrekt erkannt (`VESPER KNIGHT`, `GK23-457`; 95% OCR-Konfidenz). Suchvorschläge, nicht Kartenidentitätswahrscheinlichkeit. Kein Upload der Fotos bei OCR; persistente private Albumfotos separat nur bei gewähltem Upload.
+- Realer Konto-, Katalog-, Sammlungs-, Markt- und Portfolio-Ablauf, private/öffentliche/gezielt freigegebene Sammlungen; Wunschliste, Preisalarme, Set-Fortschritt bei verfügbaren Daten.
+- Digitale, atomare Tauschübertragung; Community mit Follows, Blocking, sicherer Nachrichtenberechtigung, Mitteilungen, Feed, Rangliste, Meldungen, Handelsbewertungen. Meldungsqueue braucht operativen Moderator.
+- Streng fail-closed Stripe-Connect-Backend und Bestelloberfläche: reale API-Routen, testisolierte Konfiguration, Checkout-Reservierung, Webhook-Signatur/Nachprüfung, Replay- und Doppeltransfer-Schutz. Kein Fake-Zahlungsabschluss. Live und Sandbox noch nicht gegen tatsächliches Stripe-Konto freigeschaltet.
+- Preisjob und Preisalarme arbeiten ausschließlich mit beobachteten Anbieterpreisen. Hintergrundzeitplan muss im Hosting aktiv eingerichtet und geprüft werden.
+- 17 automatisierte Tests einschließlich Stripe-Mock-Suite und Community-/Preis-/Job-Tests; OCR-Asset-Abruf und OCR-Engine zusätzlich separat im echten Browser geprüft. Kein durchgängiger mobiler Playwright-Run oder externes Security-Audit.
+
+## Konkrete offene prerequisites für den öffentlichen Betrieb
+
+| Bereich | Was noch zu erledigen ist |
+|---|---|
+| Marke / Domain | Endgültigen Namen wählen, Markenähnlichkeit amtlich und Domain beim Registrar prüfen. |
+| GitHub | Repo unter autorisiertem Konto und Schreibzugriff; Quellcode bereits vorbereitet. |
+| Kartendaten | Union-Arena-Vertrag/API-Key und Rechteprüfung, Bild-/Riot-/Datenlizenzen; verlässliche Grading- und Variantenspezifik, Kursarchive und Währungskurse. Kein jahrzehntelanger nachträglich erfundener Verlauf. |
+| Kamera | OCR funktioniert, aber kein trainierter visueller Kartenklassifikator, exakte automatische Foil-/Grading-Erkennung oder Echtheitsprüfung. |
+| Offizieller Zahlungsbetrieb | Stripe-Connect-Konfiguration, echte Testumgebung + Webhook-Zugang, rechtliche/steuerliche Prüfung, vollständige manuelle Rückerstattungs- und Streitfallprozesse, KYC, Monitoring und operative Verantwortung. |
+| Moderation / Recht | Tatsächlicher Betreiber, Impressum, Datenschutz/AGB, Melde- und Moderationsprozesse, Datenschutzfristen, E-Mail- und Push-/Echtzeit-System, Rechtsprüfung. |
+| Infrastruktur | Lasttests und unabhängiges Audit, PostgreSQL/Queue bei größerer Last, automatisierte D1/R2-Backups und Recovery-Runs, Monitoring. |
+
+Die Anwendung ist eine private, funktionsfähige Entwicklungsfreigabe, nicht die Garantie für eine komplett freigegebene internationale Produktionsplattform. Alle Testkarten und Mock-Stripe-Transaktionen bleiben ausschließlich in isolierten Tests.

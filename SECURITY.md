@@ -1,0 +1,5 @@
+# Security
+
+This pre-release is not approved for a public commercial launch. Do not send secrets/private keys in reports. Report suspected security problems privately to the actual repository owner once the repository is published; no security mailbox has been invented. Avoid public issue disclosure until the maintainer can assess and fix the issue.
+
+Design: standard WebCrypto ECDSA P-256, random single-use challenge, public-key identity, hashed random session tokens, Strict same-site HttpOnly cookies and HTTPS Secure cookies, origin checks, parameterized SQL, explicit ownership filters, bounded upload/parser size, database rate counters, restrictive CSP, transactional SQL triggers for exchange. The browser handles private-key storage and encrypted export. A lost key with no usable backup cannot be recovered by a platform admin. Security tests are not a penetration test. External provider terms and full authentication, session revocation, key rotation/recovery and account deletion requirements must receive human security/legal review before launch.

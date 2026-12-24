@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d15">
+  <meta name="description" content="CardVestra – Entdecke Sammelkarten, verwalte deine Sammlung und verfolge echte Marktpreise.">
+  <title>CardVestra | Dein Sammeluniversum.</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt</a>
+  <div id="shell" class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="CardVestra Startseite">
+        <svg class="brand-symbol" viewBox="0 0 42 46" aria-hidden="true" fill="none"><path d="M3 9 14 9 21 29 28 9 39 9 22 42 20 42Z" fill="currentColor"/><path d="M12 3 21 18 30 3 21 7Z" fill="currentColor" opacity=".55"/></svg>
+        <span>card<span class="brand-accent">vestra</span><small>COLLECT. CONNECT.</small></span>
+      </a>
+      <nav id="nav" aria-label="Hauptnavigation"></nav>
+      <div class="sidebar-bottom">
+        <div class="statusline"><span class="status-dot"></span><span>Echte Karten. Echte Daten.</span></div>
+        <a href="#about" class="subtle-link">Transparenz &amp; Hinweise</a>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="menuToggle" class="icon-button mobile-only" aria-label="Navigation öffnen" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span>CardVestra</span><span class="separator">/</span><strong id="crumb">Übersicht</strong></div>
+        <form class="global-search" id="globalSearch"><label class="sr-only" for="globalQuery">Kartensuche</label><span aria-hidden="true">⌕</span><input id="globalQuery" name="q" placeholder="Karte, Set oder Nummer suchen..." autocomplete="off"></form>
+        <div id="topActions" class="top-actions"></div>
+      </header>
+      <main id="main" tabindex="-1" class="main-content"><div class="loading">Wird geladen…</div></main>
+      <footer class="footer"><span>© CardVestra · Ein unabhängiges Sammelprojekt</span><a href="#about">Datenquellen &amp; Datenschutz</a></footer>
+    </div>
+  </div>
+  <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+  <dialog id="dialog" class="dialog"><div id="dialogContent"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Diese Anwendung benötigt JavaScript für die sichere, schlüsselbasierte Anmeldung.</noscript>
+</body>
+</html>
