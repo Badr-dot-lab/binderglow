@@ -14,7 +14,7 @@ await page.locator('#password').fill('UI-QA-Test-Password-481');
 await page.locator('#password2').fill('UI-QA-Test-Password-481');
 await page.locator('[name=ack]').check();
 const dl=page.waitForEvent('download',{timeout:15000});
-await page.getByRole('button',{name:'Identität erstellen'}).click();
+await page.getByRole('button',{name:'Schlüssel erzeugen & Konto erstellen'}).click();
 const backup=await dl;await backup.saveAs('test-backup.ckkey');await page.locator('#dialog').waitFor({state:'hidden',timeout:15000});
 await page.getByRole('link',{name:'Karten entdecken',exact:true}).first().click();
 await wait('Karten entdecken');

@@ -74,9 +74,9 @@
     return '<article class="card"><a class="card-media" href="'+cardUrl(c)+'" aria-label="'+escape(cardTitle(c))+' ansehen">'+imageHtml(c,"",imageOverride)+'</a><div class="card-info"><div class="card-meta">'+escape(cardSubtitle(c))+'</div><a class="card-title" href="'+cardUrl(c)+'">'+escape(cardTitle(c))+'</a>'+(meta?'<div class="card-meta">'+meta+'</div>':"")+'<div class="card-price">'+v+'</div>'+(p&&valueOverride===null?'<div class="card-meta">'+text(p.source)+' · '+date(p.observedAt)+'</div>':"")+(actions?'<div class="card-actions">'+actions+'</div>':"")+'</div></article>';
   }
   function updateChrome(){
-    const groups=[["Entdecken",["home","catalog","games","scanner"]],["Dein Inventar",["collection","portfolio","wishlist"]],["Markt",["market","offers","orders"]],["Community",["community","messages","notifications","profile"]]];
+    const groups=[["Mein Album",["home","collection","scanner","wishlist","portfolio"]],["Entdecken",["catalog","games"]],["Handel",["market","offers","orders"]],["Community",["community","messages","notifications","profile"]]];
     $("#nav").innerHTML=groups.map(([group,rs])=>'<div class="nav-group"><div class="nav-label">'+group+'</div>'+rs.map(r=>'<a class="nav-link '+((r===state.route||(r==="catalog"&&["card","set"].includes(state.route)))?"active":"")+'" href="#'+r+'"'+(r===state.route?' aria-current="page"':'')+'>'+icon(r)+'<span>'+escape(labels[r])+'</span></a>').join("")+'</div>').join("");
-    $("#topActions").innerHTML=state.user?'<a class="btn ghost" href="#profile">'+icon("profile")+' '+escape(state.user.handle||"Profil")+'</a>':btn("Loslegen","auth","","primary");
+    $("#topActions").innerHTML=state.user?'<a class="btn ghost" href="#profile">'+icon("profile")+' <span>'+escape(state.user.handle||"Profil")+'</span></a>':btn("Loslegen","auth","","primary");
     $("#crumb").textContent=labels[state.route]||"Übersicht";document.title=(labels[state.route]||"Übersicht")+" | BinderGlow";
   }
   function parseRoute(){
@@ -89,8 +89,9 @@
   const binderArt='<div class="binder-book"><div class="binder-page"><i></i><i></i><i></i><i></i></div><div class="binder-spine"><b></b><b></b><b></b></div><div class="binder-page"><i></i><i></i><i></i><i></i></div></div>';
   function homePage(){
     const active=state.games.filter(g=>g.live).length;
-    const features=[["catalog","Finde die richtige Karte","Durchsuche tatsächlich verfügbare Katalogquellen und ergänze Karten manuell.","Karten entdecken"],["collection","Deine Sammlung, digital","Erfasse Exemplare, Zustand, Variante und persönliche Anschaffungsdaten.","Album öffnen"],["portfolio","Wert im Blick","Verfolge Marktwerte mit nachvollziehbarer Quelle, Zeitstempel und Währung.","Portfolio ansehen"],["scanner","Karten per Foto finden","Nutze ein Bild und verfügbare lokale Texterkennung als Suchhilfe.","Scan-Assistent"],["market","Verbinde dich mit Sammlern","Erstelle Angebote und verwalte Handelsanfragen. Keine simulierten Zahlungen.","Marktplatz öffnen"],["community","Finde andere Sammler","Folge öffentlichen Sammlungen, verwalte Kontakte und schreibe private Nachrichten.","Community öffnen"],["profile","Dein Schlüssel, dein Konto","Sichere deine Identität mit einer verschlüsselten Wiederherstellungsdatei.","Profil & Zugang"]];
-    return '<section class="hero"><div class="hero-content"><div class="eyebrow"><span class="status-dot"></span> DIE SAMMLERPLATTFORM</div><h1>Deine Karten.<br><em>Dein Album.</em></h1><p>Entdecke Sammelkarten, bring Ordnung in dein Album und behalte nachvollziehbare Marktwerte im Blick. Alles an einem Ort.</p><div class="hero-actions">'+link("Karten entdecken","#catalog","primary")+(state.user?link("Mein Sammelalbum","#collection","ghost"):btn("Kostenlos loslegen","auth","","ghost"))+'</div></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit"></div>'+binderArt+'<div class="hero-art-label">BINDERGLOW · COLLECTION</div></div></section><div class="metric-grid">'+metric("Kartensysteme",state.games.length?String(state.games.length):"—","Ausgewählte Top-Sammelkartenspiele","▤")+metric("Live-Katalogquellen",active?String(active):"—","Direkte Suche nach echten Karten","⌕")+metric("Dein Zugang",state.user?"Aktiv":"Schlüssel","Private Identität ohne Passwort beim Server","⟡")+'</div><section class="section"><div class="section-title"><div><h2>Dein Sammelalbum</h2><p>Die Werkzeuge für deine Sammlung und deinen Handel.</p></div></div><div class="feature-grid">'+features.map(([r,title,desc,action])=>'<a class="feature" href="#'+r+'">'+icon(r)+'<h3>'+title+'</h3><p>'+desc+'</p><span class="text-link">'+action+'</span></a>').join("")+'</div></section><section class="panel about-copy"><h2>Daten ohne Illusionen</h2><p>Preise stammen aus den jeweiligen Datenquellen. Ein fehlender Preis bleibt unbekannt; eine fehlende Historie wird nicht künstlich aufgefüllt. Im ausgewählten Kartensystem können fehlende Karten manuell erfasst werden.</p><a class="text-link" href="#about">Datenquellen &amp; Einschränkungen ansehen</a></section>';
+    const features=[["collection","Mein Sammelalbum","Deine Exemplare, persönliche Fotos, Set-Fortschritt und Varianten an einem Ort.","Album öffnen"],["scanner","Karte fotografieren","Kostenlose lokale Texterkennung für echte Suchvorschläge.","Karte scannen"],["catalog","Karten entdecken","Suche echte Karten aus den angebundenen Katalogen.","Katalog durchsuchen"]];
+    const shortcuts=[["portfolio","Portfolio","Marktwerte und eigene Anschaffungskosten"],["wishlist","Wunschliste & Preisalarme","Fehlende Karten und beobachtete Preisgrenzen"],["market","Marktplatz","Kaufanfragen, Tausche und Bestellungen"],["community","Community","Sammler, Freigaben, Nachrichten und Bewertungen"]];
+    return '<section class="hero"><div class="hero-content"><div class="home-kicker">DEIN DIGITALES SAMMELALBUM</div><h1>Deine Karten.<br><em>Dein Album.</em></h1><p>Sammle, organisiere und entdecke. BinderGlow macht Platz für die Karten, die dir etwas bedeuten.</p><div class="hero-actions">'+(state.user?link("Mein Sammelalbum","#collection","primary"):btn("Kostenlos loslegen","auth","","primary"))+link("Karten entdecken","#catalog","ghost")+'</div></div><div class="hero-art" aria-hidden="true">'+binderArt+'</div></section><section class="section"><div class="section-title"><div><h2>Dein Sammelplatz</h2><p>Beginne mit deiner Sammlung.</p></div></div><div class="feature-grid home-feature-grid">'+features.map(([r,title,desc,action])=>'<a class="feature" href="#'+r+'">'+icon(r)+'<h3>'+title+'</h3><p>'+desc+'</p><span class="text-link">'+action+'</span></a>').join("")+'</div></section><section class="section"><div class="section-title"><h2>Weitere Bereiche</h2></div><div class="home-shortcuts">'+shortcuts.map(([r,title,desc])=>'<a class="home-shortcut" href="#'+r+'">'+icon(r)+'<div><strong>'+title+'</strong><small>'+desc+'</small></div></a>').join("")+'</div></section><div class="metric-grid home-metrics">'+metric("Kartensysteme",state.games.length?String(state.games.length):"—","Ausgewählte Sammelkartenspiele","▤")+metric("Live-Katalogquellen",active?String(active):"—","Direkte Suche nach echten Karten","⌕")+metric("Deine Identität",state.user?"Aktiv":"Schlüssel","Ohne Passwort beim Server","⟡")+'</div><section class="panel about-copy section"><h2>Nachvollziehbare Daten</h2><p>Preise stammen aus den jeweiligen Datenquellen. Ein fehlender Preis bleibt unbekannt; eine fehlende Historie wird nicht künstlich aufgefüllt.</p><a class="text-link" href="#about">Datenquellen &amp; Hinweise</a></section>';
   }
   function catalogForm(){
     const f=state.catalogFilters;
@@ -126,7 +127,7 @@
     return currencies.map((group,index)=>{
       const [c,source,kind]=JSON.parse(group);const series=usable.filter(x=>JSON.stringify([x.currency,x.source,x.kind])===group),min=Math.min(...series.map(x=>x.value)),max=Math.max(...series.map(x=>x.value)),range=max-min||Math.max(Math.abs(min)*.05,1);
       const positions=series.map((r,i)=>[series.length===1?396:25+i*(742/(series.length-1)),155-(r.value-min)/range*115]);
-      const chart='<svg class="chart" viewBox="0 0 800 200" role="img" aria-label="Preisverlauf '+escape(c)+'"><defs><linearGradient id="area-'+index+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#72f3c7" stop-opacity=".2"/><stop offset="100%" stop-color="#72f3c7" stop-opacity="0"/></linearGradient></defs>'+[40,100,155].map(y=>'<line x1="25" y1="'+y+'" x2="767" y2="'+y+'" class="chart-grid"/>').join("")+(series.length>1?'<path d="M '+positions[0][0]+' 155 L '+positions.map(p=>p.join(" ")).join(" L ")+' L 767 155 Z" fill="url(#area-'+index+')"/><polyline class="chart-line" points="'+positions.map(p=>p.join(",")).join(" ")+'"/>':"")+positions.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#72f3c7"/>').join("")+'<text x="25" y="190">'+date(series[0].at)+'</text><text x="767" y="190" text-anchor="end">'+date(series.at(-1).at)+'</text><text x="25" y="24">'+money(max,c)+'</text></svg>';
+      const chart='<svg class="chart" viewBox="0 0 800 200" role="img" aria-label="Preisverlauf '+escape(c)+'"><defs><linearGradient id="area-'+index+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b9b3ff" stop-opacity=".2"/><stop offset="100%" stop-color="#b9b3ff" stop-opacity="0"/></linearGradient></defs>'+[40,100,155].map(y=>'<line x1="25" y1="'+y+'" x2="767" y2="'+y+'" class="chart-grid"/>').join("")+(series.length>1?'<path d="M '+positions[0][0]+' 155 L '+positions.map(p=>p.join(" ")).join(" L ")+' L 767 155 Z" fill="url(#area-'+index+')"/><polyline class="chart-line" points="'+positions.map(p=>p.join(",")).join(" ")+'"/>':"")+positions.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#b9b3ff"/>').join("")+'<text x="25" y="190">'+date(series[0].at)+'</text><text x="767" y="190" text-anchor="end">'+date(series.at(-1).at)+'</text><text x="25" y="24">'+money(max,c)+'</text></svg>';
       return '<div class="section-title"><h3>'+escape([c,source,kind].filter(Boolean).join(' · '))+' · '+series.length+' Beobachtung'+(series.length!==1?'en':'')+'</h3><span class="badge">'+money(series.at(-1).value,c)+'</span></div>'+chart+(series.length===1?notice("Erste echte Preisbeobachtung; noch kein Verlauf ableitbar."):"");
     }).join("");
   }
@@ -224,11 +225,39 @@
     const label=offer?cardTitle(offer.card):order?.cardName;
     modal("Handel bewerten","Deine Sternebewertung und ein optionaler Kommentar werden öffentlich im Sammlerprofil des Handelspartners angezeigt.",notice("Pro bestätigtem Handel ist eine Bewertung je Teilnehmer möglich. Veröffentliche keine Adressen, Zahlungsdaten oder anderen privaten Informationen.","warning")+(label?'<p><b>'+escape(label)+'</b></p>':"")+field("Bewertung","rating",'<select id="rating" name="rating" required><option value="">Sterne auswählen</option>'+[1,2,3,4,5].map(n=>option(n,n+" von 5 Sternen","")).join("")+'</select>')+field("Öffentlicher Kommentar (optional)","comment",textarea("comment","","maxlength=1000 placeholder=\"Bewerte den tatsächlichen Handel sachlich.\""))+submitBtn("Bewertung veröffentlichen"),async f=>{const v=formObj(f);await api("/api/reviews","POST",{offerId,rating:Number(v.rating),comment:String(v.comment||"").trim()});state.reviewedOffers.add(String(offerId));closeModal();toast("Öffentliche Handelsbewertung gespeichert.");await renderRoute({scroll:false});});
   }
+  const exactTimestamp=x=>{if(x===undefined||x===null||x==="")return "Unbekannt";const t=new Date(typeof x==="number"&&x<1e12?x*1000:x);return Number.isNaN(t.getTime())?"Unbekannt":t.toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"});};
+  function ownPublicKey(candidate){
+    if(typeof candidate==="string"){try{candidate=JSON.parse(candidate);}catch{return null;}}
+    if(!candidate||candidate.kty!=="EC"||candidate.crv!=="P-256"||!isCanonical32(candidate.x)||!isCanonical32(candidate.y))return null;
+    // Explicit whitelist: only public coordinates are ever shown or copied, even if a response includes other fields.
+    return {kty:"EC",crv:"P-256",x:candidate.x,y:candidate.y};
+  }
+  async function verifiedPublicKey(candidate,accountId){
+    const pub=ownPublicKey(candidate);
+    return pub&&await fingerprint(pub)===accountId?pub:null;
+  }
+  async function copyText(value){
+    const raw=String(value||"");if(!raw)throw new Error("Keine öffentlichen Daten zum Kopieren.");
+    if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(raw);toast("In die Zwischenablage kopiert.");return;}catch{/* clipboard can be denied; select public data manually instead */}}
+    modal("Öffentliche Daten kopieren","Die Zwischenablage ist in diesem Browser nicht verfügbar. Markiere und kopiere den folgenden öffentlichen Wert manuell.",field("Öffentlicher Wert","copyFallback",textarea("copyFallback",raw,"readonly"))+btn("Schließen","close","","ghost"));
+    $("#copyFallback")?.focus();$("#copyFallback")?.select();
+  }
+  async function sessionSection(){
+    let res;try{res=await api("/api/auth/sessions");}catch(error){return '<section class="section panel"><h2>Aktive Sitzungen</h2>'+notice("Sitzungen konnten nicht abgerufen werden: "+error.message,"warning")+'</section>';}
+    const sessions=got(res,"sessions");
+    return '<section class="section panel"><div class="section-title"><div><h2>Aktive Sitzungen</h2><p>Verwalte deine angemeldeten Browser und Geräte.</p></div>'+(sessions.some(x=>!x.current)?btn("Andere Sitzungen abmelden","revokeOtherSessions","","small ghost"):"")+'</div>'+(sessions.length?'<div class="data-list">'+sessions.map(x=>'<article class="session-row"><span class="notification-symbol" aria-hidden="true">'+icon("shield")+'</span><div class="list-body"><h3>'+(x.current?"Aktuelle Sitzung":"Andere Sitzung")+'</h3><p>Erstellt: '+escape(exactTimestamp(x.createdAt))+' · Ablauf: '+escape(exactTimestamp(x.expiresAt))+'</p></div><div class="list-actions">'+(x.current?'<span class="badge live">Dieses Gerät</span>':btn("Abmelden","revokeSession",'data-id="'+escape(x.id)+'"',"small danger"))+'</div></article>').join("")+'</div>':empty("Keine Sitzungen angezeigt","Aktualisiere bei Bedarf deinen Anmeldestatus."))+'</section>';
+  }
   async function profilePage(){
     if(!state.user)return signedOut("Profil & Zugang","Dein privater Schlüssel bleibt bei dir.");
     const result=await api("/api/profile");state.profile=result.profile||result.user||result;
-    const p=state.profile,vis=p.visibility||state.user.visibility||"private",reviews=await reviewSection(p.handle||state.user.handle);
-    return pageHead("Dein Profil","Bestimme, welche Daten sichtbar sind, und sichere den Zugang zu deiner Identität.")+'<div class="profile-hero"><div class="profile-avatar">'+escape((p.handle||state.user.handle||"?").slice(0,2).toUpperCase())+'</div><div><h1>'+text(p.handle||state.user.handle)+'</h1><p class="card-meta">Sammler-Identität: '+text(p.id||state.user.id)+'</p></div></div><div class="split"><section class="panel"><h2>Sichtbarkeit</h2><form id="profileForm"><div class="field"><label for="visibility">Sammlung</label>'+select("visibility",option("private","Privat",vis)+option("public","Öffentlich",vis))+'<small class="help">Private Alben sind nur für dich oder von dir freigegebene Sammler sichtbar.</small></div><div class="form-actions"><button class="btn primary" type="submit">Speichern</button></div></form>'+'<div class="chip-row" style="margin-top:12px">'+link("Freigaben & Kontakte verwalten","#community/connections","small ghost")+'</div>'+(vis==="public"?'<p style="margin-top:15px"><a class="text-link" href="#public/'+enc(p.handle||state.user.handle)+'">Öffentliches Profil ansehen</a></p>':"")+'</section><section class="panel"><h2>Zugangsverwaltung</h2><p>Deine Identität ist schlüsselbasiert. Lade die verschlüsselte Sicherungsdatei herunter und bewahre deren Passphrase sicher getrennt auf.</p><div class="chip-row" style="margin-top:17px">'+btn("Backup herunterladen","keybackup","","primary")+btn("Abmelden","logout","","ghost")+'</div></section></div><section class="section panel"><h2>Handel & Konto</h2><p>Verwalte deine Auszahlungseinstellungen und genehmigte Bestellungen separat.</p><div class="chip-row" style="margin:15px 0">'+link("Käufe & Verkäufe","#orders","ghost")+'</div><h2>Daten und Konto</h2><p>Exportiere deine gespeicherten Daten oder lösche dein Konto dauerhaft. Der Verlust des einzigen Geräteschlüssels ohne Wiederherstellungsdatei kann den Zugang unmöglich machen.</p><div class="chip-row" style="margin-top:17px">'+btn("Daten exportieren","export","","ghost")+btn("Konto dauerhaft löschen","deleteAccount","","danger")+'</div></section>'+reviews;
+    const p=state.profile,vis=p.visibility||state.user.visibility||"private",accountId=state.user.id,handle=p.handle||state.user.handle||"";
+    if(p.id&&p.id!==accountId)throw new Error("Die Profildaten passen nicht zum angemeldeten Konto.");
+    let pub=await verifiedPublicKey(p.publicKey||state.user.publicKey,accountId).catch(()=>null);
+    if(!pub){try{const local=await keyGet();pub=await verifiedPublicKey(local?.publicKey,accountId);}catch{/* no key on this device */}}
+    state.profilePublicKey=pub;
+    const [reviews,sessions]=await Promise.all([reviewSection(handle),sessionSection()]);
+    const identity='<section class="panel identity-panel"><h2>Öffentlicher Schlüssel-Fingerabdruck</h2><p>Dieser eindeutige öffentliche Fingerabdruck gehört zu deiner Identität und bleibt auch bei geändertem Alias gleich. Bei öffentlichem Profil kannst du ihn zum gezielten Auffinden deiner Identität teilen.</p><code class="identity-value" id="fingerprintValue">'+text(accountId)+'</code><div class="chip-row">'+btn("Fingerabdruck kopieren","copyFingerprint","","small primary")+'</div><details class="section" style="margin-bottom:0"><summary>Öffentlichen Schlüssel (JWK) anzeigen</summary>'+(pub?'<pre class="identity-json" id="publicKeyValue">'+escape(JSON.stringify(pub,null,2))+'</pre>'+btn("Öffentlichen Schlüssel kopieren","copyPublicKey","","small ghost"):'<p style="margin:10px 0">Der öffentliche JWK ist derzeit nicht auf diesem Gerät verfügbar.</p>')+'<p class="card-meta" style="margin-top:8px">Nur öffentliche Koordinaten; dein privater Schlüssel wird weder hier angezeigt noch an den Server übertragen.</p></details></section>';
+    return pageHead("Profil & Sicherheit","Verwalte Alias, Sichtbarkeit, deinen öffentlichen Schlüssel und deine Sitzungen.")+'<div class="profile-hero"><div class="profile-avatar">'+escape((handle||"?").slice(0,2).toUpperCase())+'</div><div><h1>'+text(handle,"Dein Konto")+'</h1><span class="badge live">'+(vis==="public"?"Öffentliches Album":"Privates Album")+'</span></div></div><div class="security-grid"><section class="panel"><h2>Alias und Sichtbarkeit</h2><form id="profileForm">'+field("Alias","profileHandle",input("profileHandle",handle,"text","minlength=3 maxlength=30 autocomplete=\"nickname\""),"Optionaler Anzeigename; leer lässt den bisherigen Alias unverändert.")+'<div class="field" style="margin-top:14px"><label for="visibility">Sammlung</label>'+select("visibility",option("private","Privat",vis)+option("public","Öffentlich",vis))+'<small class="help">Private Alben sind nur für dich oder von dir freigegebene Sammler sichtbar.</small></div><div class="form-actions"><button class="btn primary" type="submit">Speichern</button></div></form><div class="chip-row" style="margin-top:10px">'+link("Freigaben & Kontakte verwalten","#community/connections","small ghost")+(vis==="public"?link("Öffentliches Profil","#public/"+enc(handle),"small ghost"):"")+'</div></section>'+identity+'</div><section class="section panel"><h2>Schlüssel & Wiederherstellung</h2>'+notice("Wichtig: Geht dein privater Schlüssel verloren, lässt sich der Zugang ohne verschlüsselte Backup-Datei und ihre Passphrase nicht wiederherstellen. Der Server besitzt deinen privaten Schlüssel nicht.","warning")+'<p>Schlüssel werden mit der Browser-WebCrypto-API und kryptografisch sicherem Zufallszahlengenerator erzeugt (ECDSA P-256). Die lokale Sicherungsdatei wird mit AES-256-GCM und PBKDF2-SHA-256 verschlüsselt. Bewahre Datei und Passphrase getrennt auf.</p><div class="chip-row" style="margin-top:17px">'+btn("Backup herunterladen","keybackup","","primary")+btn("Dieses Gerät abmelden","logout","","ghost")+'</div></section>'+sessions+'<section class="section panel"><h2>Daten und Konto</h2><p>Verwalte deine Kauf- und Verkaufsbestellungen getrennt oder exportiere deine gespeicherten Daten.</p><div class="chip-row" style="margin:15px 0">'+link("Käufe & Verkäufe","#orders","ghost")+btn("Daten exportieren","export","","ghost")+'</div><p>Eine dauerhafte Kontolöschung erfordert eine Bestätigung und einen aktuellen Nachweis deines privaten Schlüssels.</p><div class="chip-row" style="margin-top:17px">'+btn("Konto dauerhaft löschen","deleteAccount","","danger")+'</div></section>'+reviews;
   }
   async function publicPage(handle){
     const res=await api("/api/profiles/"+enc(handle)),p=res.profile||res.user||res;
@@ -263,7 +292,7 @@
     }
     if(active==="people"){
       const data=await api("/api/community/users?"+new URLSearchParams({q:state.peopleQuery||""})),users=got(data,"users");
-      return head+'<form class="controls" id="peopleForm"><div class="field grow"><label for="peopleQuery">Öffentliche Sammlernamen</label>'+input("peopleQuery",state.peopleQuery||"","search","maxlength=30 placeholder=\"Sammlername suchen\"")+'</div><button class="btn primary" type="submit">Suchen</button></form>'+(users.length?'<div class="data-list">'+users.map(u=>personRow(u,u.id===state.user.id?"":socialBtn(u.isFollowing?"Nicht mehr folgen":"Folgen",u.isFollowing?"unfollow":"follow",u.handle,u.isFollowing?"small ghost":"small primary")+link("Nachricht","#messages/"+enc(u.handle),"small ghost")+socialBtn("Melden","reportUser",u.handle))).join("")+'</div>':empty("Keine öffentlichen Sammler gefunden","Private Profile werden nicht über die Sammlersuche veröffentlicht. Prüfe den Namen oder lade später weitere Sammler ein."));
+      return head+'<form class="controls" id="peopleForm"><div class="field grow"><label for="peopleQuery">Alias oder öffentlicher Schlüssel-Fingerabdruck</label>'+input("peopleQuery",state.peopleQuery||"","search","maxlength=64 placeholder=\"Alias oder vollständiger Fingerabdruck\"")+'</div><button class="btn primary" type="submit">Suchen</button></form>'+notice("Für die Fingerabdrucksuche gib den vollständigen öffentlichen Schlüssel-Fingerabdruck ein. Gib niemals deinen privaten Schlüssel oder deine Backup-Passphrase ein.")+(users.length?'<div class="data-list">'+users.map(u=>personRow(u,u.id===state.user.id?"":socialBtn(u.isFollowing?"Nicht mehr folgen":"Folgen",u.isFollowing?"unfollow":"follow",u.handle,u.isFollowing?"small ghost":"small primary")+link("Nachricht","#messages/"+enc(u.handle),"small ghost")+socialBtn("Melden","reportUser",u.handle))).join("")+'</div>':empty("Keine öffentlichen Sammler gefunden","Private Profile werden nicht über die Sammlersuche veröffentlicht. Prüfe den Namen oder lade später weitere Sammler ein."));
     }
     if(active==="leaderboard"){
       const users=got(await api("/api/community/leaderboard"),"users");
@@ -367,16 +396,45 @@
   const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
   const deb64=s=>{const str=String(s).replace(/-/g,"+").replace(/_/g,"/");return Uint8Array.from(atob(str+"=".repeat((4-str.length%4)%4)),c=>c.charCodeAt(0));};
   const utf8=s=>new TextEncoder().encode(s); const decoded=b=>new TextDecoder().decode(b);
+  function strictB64(value,min,max){
+    if(typeof value!=="string"||!value.length||value.length>Math.ceil(max*4/3)||!/^[A-Za-z0-9_-]+$/.test(value))throw new Error("Ungültige Base64url-Daten.");
+    const bytes=deb64(value);if(bytes.length<min||bytes.length>max||b64(bytes)!==value)throw new Error("Ungültige Base64url-Daten.");
+    return bytes;
+  }
+  function isCanonical32(value){try{return strictB64(value,32,32).length===32;}catch{return false;}}
+  async function fingerprint(candidate){
+    const pub=ownPublicKey(candidate);if(!pub)throw new Error("Ungültiger öffentlicher P-256-Schlüssel.");
+    return b64(await crypto.subtle.digest("SHA-256",utf8(JSON.stringify(pub))));
+  }
+  function validateChallenge(id,challenge,action,accountId){
+    if(typeof id!=="string"||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)||typeof challenge!=="string")throw new Error("Die Server-Anfrage hat kein gültiges Challenge-Format.");
+    let expected;if(action==="delete"){
+      if(!isCanonical32(accountId))throw new Error("Ungültiger Konto-Fingerabdruck.");
+      expected=["BinderGlow account deletion - irreversible",location.origin,accountId,id];
+    }else{
+      if(!["register","login"].includes(action))throw new Error("Unbekannte Anmeldeaktion.");
+      expected=["BinderGlow authentication",location.origin,action,id];
+    }
+    const parts=challenge.split("\n");
+    if(parts.length!==expected.length+1||!expected.every((value,i)=>parts[i]===value)||!isCanonical32(parts.at(-1)))throw new Error("Die Server-Challenge stimmt nicht mit Website, Konto und gewünschter Aktion überein. Sie wurde nicht signiert.");
+  }
+  async function assertIdentity(identity,expectedAccount){
+    if(!identity?.privateKey||identity.privateKey.type!=="private"||identity.privateKey.extractable!==false||identity.privateKey.algorithm?.name!=="ECDSA"||identity.privateKey.algorithm?.namedCurve!=="P-256"||!identity.privateKey.usages.includes("sign")||!ownPublicKey(identity.publicKey))throw new Error("Kein gültiger privater Geräteschlüssel verfügbar. Stelle zuerst dein verschlüsseltes Backup wieder her.");
+    const localId=await fingerprint(identity.publicKey);
+    if(expectedAccount&&localId!==expectedAccount)throw new Error("Der Geräteschlüssel gehört nicht zum angemeldeten Konto. Stelle zuerst das Backup dieses Kontos wieder her.");
+    return localId;
+  }
+
   function openKeyDb(){
     return new Promise((resolve,reject)=>{const req=indexedDB.open("cardvestra-device",1);req.onupgradeneeded=()=>req.result.createObjectStore("identity");req.onerror=()=>reject(new Error("Gerätespeicher ist nicht verfügbar."));req.onsuccess=()=>resolve(req.result);});
   }
-  async function keyGet(){
-    const db=await openKeyDb();try{return await new Promise((resolve,reject)=>{const req=db.transaction("identity","readonly").objectStore("identity").get("current");req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(new Error("Geräteschlüssel konnte nicht gelesen werden."));});}finally{db.close();}
+  async function keyGet(slot="current"){
+    const db=await openKeyDb();try{return await new Promise((resolve,reject)=>{const req=db.transaction("identity","readonly").objectStore("identity").get(slot);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(new Error("Geräteschlüssel konnte nicht gelesen werden."));});}finally{db.close();}
   }
-  async function keyPut(value){
-    const db=await openKeyDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction("identity","readwrite");tx.objectStore("identity").put(value,"current");tx.oncomplete=resolve;tx.onerror=()=>reject(new Error("Geräteschlüssel konnte nicht gespeichert werden. Bewahre das Backup auf."));tx.onabort=tx.onerror;});}finally{db.close();}
+  async function keyPut(value,slot="current"){
+    const db=await openKeyDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction("identity","readwrite");tx.objectStore("identity").put(value,slot);tx.oncomplete=resolve;tx.onerror=()=>reject(new Error("Geräteschlüssel konnte nicht gespeichert werden. Bewahre das Backup auf."));tx.onabort=tx.onerror;});}finally{db.close();}
   }
-  async function keyDelete(){const db=await openKeyDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction("identity","readwrite");tx.objectStore("identity").delete("current");tx.oncomplete=resolve;tx.onerror=reject;});}finally{db.close();}}
+  async function keyDelete(slot="current"){const db=await openKeyDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction("identity","readwrite");tx.objectStore("identity").delete(slot);tx.oncomplete=resolve;tx.onerror=reject;});}finally{db.close();}}
   async function backupKey(password,salt,iterations){
     if(password.length<12)throw new Error("Verwende mindestens 12 Zeichen für die Backup-Passphrase.");
     const material=await crypto.subtle.importKey("raw",utf8(password),"PBKDF2",false,["deriveKey"]);
@@ -386,7 +444,7 @@
     if(!window.isSecureContext||!crypto.subtle)throw new Error("Die sichere Anmeldung benötigt HTTPS oder localhost.");
     const pair=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
     const publicKey=await crypto.subtle.exportKey("jwk",pair.publicKey),raw=await crypto.subtle.exportKey("jwk",pair.privateKey);
-    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iterations=350000;
+    const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),iterations=600000;
     const k=await backupKey(password,salt,iterations),data=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,utf8(JSON.stringify(raw)));
     const backup={format:"cardvestra-key-v1",kdf:"PBKDF2-SHA256",iterations,salt:b64(salt),iv:b64(iv),ciphertext:b64(data)};
     const privateKey=await crypto.subtle.importKey("jwk",raw,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
@@ -395,40 +453,48 @@
   async function restoreIdentity(file,password){
     if(!file?.size||file.size>30000)throw new Error("Wähle eine gültige BinderGlow-Backup-Datei.");
     let backup;try{backup=JSON.parse(await file.text());}catch{throw new Error("Ungültiges Backup-Dateiformat.");}
-    if(backup.format!=="cardvestra-key-v1"||backup.kdf!=="PBKDF2-SHA256"||!Number.isInteger(backup.iterations)||backup.iterations<200000||backup.iterations>1000000)throw new Error("Dieses Backup-Format wird nicht unterstützt.");
+    if(!backup||backup.format!=="cardvestra-key-v1"||backup.kdf!=="PBKDF2-SHA256"||!Number.isInteger(backup.iterations)||backup.iterations<200000||backup.iterations>1000000)throw new Error("Dieses Backup-Format oder seine KDF-Einstellungen werden nicht unterstützt.");
+    let salt,iv,ciphertext;try{salt=strictB64(backup.salt,16,16);iv=strictB64(backup.iv,12,12);ciphertext=strictB64(backup.ciphertext,17,10000);}catch{throw new Error("Das Backup enthält ungültige Salt-, IV- oder verschlüsselte Schlüsseldaten.");}
+    let raw;try{const k=await backupKey(password,salt,backup.iterations);const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv},k,ciphertext);raw=JSON.parse(decoded(plain));}catch{throw new Error("Das Backup konnte nicht entschlüsselt werden. Prüfe Passphrase und Datei.");}
+    const publicKey=ownPublicKey(raw);
+    if(!publicKey||!isCanonical32(raw?.d))throw new Error("Das entschlüsselte Backup enthält keinen gültigen privaten P-256-Schlüssel.");
+    let privateKey;
     try{
-      const k=await backupKey(password,deb64(backup.salt),backup.iterations);
-      const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:deb64(backup.iv)},k,deb64(backup.ciphertext));
-      const raw=JSON.parse(decoded(plain)); if(raw.kty!=="EC"||raw.crv!=="P-256"||!raw.d)throw Error();
-      const publicKey={kty:raw.kty,crv:raw.crv,x:raw.x,y:raw.y,ext:true,key_ops:["verify"]};
-      const privateKey=await crypto.subtle.importKey("jwk",raw,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
-      return {publicKey,privateKey,backup};
-    }catch{throw new Error("Das Backup konnte nicht entschlüsselt werden. Prüfe Passphrase und Datei.");}
+      const algorithm={name:"ECDSA",namedCurve:"P-256"};
+      privateKey=await crypto.subtle.importKey("jwk",{...publicKey,d:raw.d},algorithm,false,["sign"]);
+      const verifier=await crypto.subtle.importKey("jwk",publicKey,algorithm,false,["verify"]);
+      const probe=crypto.getRandomValues(new Uint8Array(32)),proof=await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},privateKey,probe);
+      if(!await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},verifier,proof,probe))throw new Error();
+    }catch{throw new Error("Der private Schlüssel passt nicht zum öffentlichen P-256-Schlüssel im Backup.");}
+    return {publicKey,privateKey,backup};
   }
   async function useIdentity(identity,action,handle){
-    if(!identity?.privateKey||!identity?.publicKey)throw new Error("Auf diesem Gerät ist kein Schlüssel gespeichert.");
-    const {id,challenge}=await api("/api/auth/challenge","POST",{publicKey:identity.publicKey,action});
-    if(!id||typeof challenge!=="string")throw new Error("Ungültige Server-Challenge.");
+    const localId=await assertIdentity(identity);
+    const publicKey=ownPublicKey(identity.publicKey),{id,challenge}=await api("/api/auth/challenge","POST",{publicKey,action});
+    validateChallenge(id,challenge,action);
     const signed=await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},identity.privateKey,utf8(challenge));
-    const data=await api("/api/auth/verify","POST",{id,publicKey:identity.publicKey,signature:b64(signed),...(handle?{handle}:{})});
-    if(!data.user)throw new Error("Anmeldung fehlgeschlagen.");
+    const data=await api("/api/auth/verify","POST",{id,publicKey,signature:b64(signed),...(handle?{handle}:{})});
+    if(!data.user||data.user.id!==localId){
+      await api("/api/auth/logout","POST",{}).catch(()=>{});
+      throw new Error("Der bestätigte Konto-Fingerabdruck stimmt nicht mit deinem Geräteschlüssel überein. Anmeldung wurde abgebrochen.");
+    }
     state.user=data.user;try{await keyPut(identity);}catch(e){toast(e.message,"error");}updateChrome();
   }
   function authSwitch(active){return '<div class="tabbar" style="margin:0">'+[["register","Neues Konto"],["login","Anmelden"],["restore","Wiederherstellen"]].map(([k,v])=>'<button type="button" data-action="authTab" data-mode="'+k+'" class="'+(k===active?"active":"")+'">'+v+'</button>').join("")+'</div>';}
   function openAuth(mode="register"){
     if(mode==="register"){
-      modal("Loslegen","Erstelle eine kryptografische Identität für deine Sammlung.",authSwitch(mode)+field("Sammlername","handle",input("handle","","text","required minlength=3 maxlength=30 autocomplete=\"nickname\" placeholder=\"z. B. GlowCollector\""))+field("Backup-Passphrase","password",input("password","","password","required minlength=12 autocomplete=\"new-password\""),"Mindestens 12 Zeichen. Sie wird nur lokal zur Verschlüsselung deiner Backup-Datei verwendet.")+field("Passphrase wiederholen","password2",input("password2","","password","required minlength=12 autocomplete=\"new-password\""))+'<label class="checkbox"><input type="checkbox" required name="ack">Ich bewahre die verschlüsselte Backup-Datei und ihre Passphrase getrennt und sicher auf. Ohne Wiederherstellung kann der Zugang verloren gehen.</label>'+submitBtn("Identität erstellen"),async f=>{
+      modal("Loslegen","Erzeuge mit einem Klick eine schlüsselbasierte Identität. Der private Schlüssel bleibt auf deinem Gerät.",authSwitch(mode)+field("Alias (optional)","handle",input("handle","","text","minlength=3 maxlength=30 autocomplete=\"nickname\" placeholder=\"z. B. GlowCollector\""),"Ohne Alias wird deine Identität automatisch angelegt.")+field("Backup-Passphrase","password",input("password","","password","required minlength=12 autocomplete=\"new-password\""),"Mindestens 12 Zeichen; besser eine lange zufällige Passphrase mit mehreren unabhängigen Wörtern. Sie wird nur lokal zur Verschlüsselung deiner Backup-Datei verwendet.")+field("Passphrase wiederholen","password2",input("password2","","password","required minlength=12 autocomplete=\"new-password\""))+'<label class="checkbox"><input type="checkbox" required name="ack">Ich bewahre die verschlüsselte Backup-Datei und ihre Passphrase getrennt und sicher auf. Ohne verschlüsseltes Backup und seine Passphrase kann ein verlorener privater Schlüssel nicht wiederhergestellt werden.</label>'+submitBtn("Schlüssel erzeugen & Konto erstellen"),async f=>{
         const values=formObj(f);if(values.password!==values.password2)throw new Error("Die Passphrasen stimmen nicht überein.");
         const old=await keyGet().catch(()=>null);if(old&&!(await deviceReplacementAllowed()))throw new Error("Bestehenden Geräteschlüssel zuerst sichern oder mit ihm anmelden.");
-        const identity=await makeIdentity(values.password);await useIdentity(identity,"register",String(values.handle).trim());download("binderglow-identitaet.ckkey",identity.backup);toast("Identität erstellt. Sichere deinen Backup-Download.");closeModal();await renderRoute({scroll:false});
+        const identity=await makeIdentity(values.password);await keyPut(identity,"pending");download("binderglow-identitaet.ckkey",identity.backup);await useIdentity(identity,"register",String(values.handle).trim());await keyDelete("pending").catch(()=>{});toast("Identität erstellt. Sichere deinen Backup-Download.");closeModal();await renderRoute({scroll:false});
       });
     }else if(mode==="restore"){
       modal("Identität wiederherstellen","Entschlüssle deine Backup-Datei lokal; der private Schlüssel wird nicht übertragen.",authSwitch(mode)+field("Verschlüsselte Backup-Datei","backup",'<input type="file" id="backup" name="backup" accept=".ckkey,.json,application/json" required>')+field("Backup-Passphrase","password",input("password","","password","required autocomplete=\"current-password\""))+submitBtn("Mit Backup anmelden"),async f=>{
-        const values=formObj(f);const identity=await restoreIdentity(values.backup,String(values.password));await useIdentity(identity,"login");toast("Identität wiederhergestellt.");closeModal();await renderRoute({scroll:false});
+        const values=formObj(f);const identity=await restoreIdentity(values.backup,String(values.password));const old=await keyGet().catch(()=>null);if(old&&await fingerprint(old.publicKey).catch(()=>null)!==await fingerprint(identity.publicKey)&&!(await deviceReplacementAllowed()))throw new Error("Der vorhandene Geräteschlüssel wurde nicht ersetzt.");await useIdentity(identity,"login");toast("Identität wiederhergestellt.");closeModal();await renderRoute({scroll:false});
       });
     }else{
       modal("Wieder anmelden","Verwende den auf diesem Gerät gespeicherten kryptografischen Schlüssel.",authSwitch(mode)+'<div class="notice">Wenn dieser Browser noch keine Identität gespeichert hat, wähle „Wiederherstellen“ und nutze deine Backup-Datei.</div>'+submitBtn("Mit Geräteschlüssel anmelden"),async()=>{
-        const identity=await keyGet();await useIdentity(identity,"login");toast("Du bist angemeldet.");closeModal();await renderRoute({scroll:false});
+        const identity=await keyGet()||await keyGet("pending");await useIdentity(identity,"login");toast("Du bist angemeldet.");closeModal();await renderRoute({scroll:false});
       });
     }
   }
@@ -568,9 +634,19 @@
       case "period":$$(".periods button",main).forEach(b=>b.classList.toggle("active",b===el));$("#chartArea").innerHTML=historyChart(state.history,el.dataset.days==="all"?Infinity:Number(el.dataset.days));break;
       case "import":openImport();break;
       case "export":if(guard()){const data=await api("/api/export");download("binderglow-export-"+new Date().toISOString().slice(0,10)+".json",data);toast("Datenexport heruntergeladen.");}break;
-      case "logout":await api("/api/auth/logout","POST",{});state.user=null;state.connections=null;state.orders=[];state.connect=null;state.reviewedOffers.clear();toast("Du wurdest abgemeldet.");updateChrome();await renderRoute({scroll:false});break;
-      case "keybackup":{const identity=await keyGet();if(!identity?.backup)throw new Error("Für dieses Gerät ist keine verschlüsselte Backup-Datei vorhanden.");download("binderglow-identitaet.ckkey",identity.backup);toast("Verschlüsseltes Backup heruntergeladen.");break;}
-      case "deleteAccount":modal("Konto dauerhaft löschen","Dein Konto und die zugehörigen Daten werden gelöscht, soweit keine Aufbewahrungspflichten bestehen.",notice("Die Löschung ist nicht rückgängig zu machen.","warning")+field('Zur Bestätigung LÖSCHEN eingeben',"confirm",input("confirm","","text","required autocomplete=\"off\""))+submitBtn("Konto löschen"),async f=>{if(formObj(f).confirm!=="LÖSCHEN")throw new Error("Bitte gib LÖSCHEN ein.");await api("/api/account","DELETE");await keyDelete().catch(()=>{});state.user=null;closeModal();toast("Konto gelöscht.");location.hash="#home";await renderRoute();});break;
+      case "logout":await api("/api/auth/logout","POST",{});state.user=null;state.connections=null;state.orders=[];state.connect=null;state.profilePublicKey=null;state.reviewedOffers.clear();toast("Du wurdest abgemeldet.");updateChrome();await renderRoute({scroll:false});break;
+      case "copyFingerprint":if(guard()){const fp=state.user.id;if(!isCanonical32(fp))throw new Error("Kein gültiger öffentlicher Fingerabdruck verfügbar.");await copyText(fp);}break;
+      case "copyPublicKey":if(guard()){const pub=await verifiedPublicKey(state.profilePublicKey,state.user.id);if(!pub)throw new Error("Kein bestätigter öffentlicher Schlüssel verfügbar.");await copyText(JSON.stringify(pub,null,2));}break;
+      case "revokeOtherSessions":if(guard())confirmModal("Andere Sitzungen abmelden?","Alle anderen angemeldeten Geräte und Browser werden abgemeldet. Diese Sitzung bleibt bestehen.","Andere abmelden",async()=>{const r=await api("/api/auth/sessions/revoke-other","POST",{});closeModal();toast((Number.isFinite(Number(r.revoked))?Number(r.revoked):"Alle anderen")+" Sitzung(en) abgemeldet.");await renderRoute({scroll:false});});break;
+      case "revokeSession":if(guard()&&id)confirmModal("Sitzung abmelden?","Diese andere Sitzung kann danach nicht mehr auf dein Konto zugreifen.","Abmelden",async()=>{await api("/api/auth/sessions/"+enc(id)+"/revoke","POST",{});closeModal();toast("Sitzung abgemeldet.");await renderRoute({scroll:false});});break;
+      case "keybackup":{if(!guard())break;const identity=await keyGet().catch(()=>null);await assertIdentity(identity,state.user.id);if(!identity?.backup)throw new Error("Für dieses Gerät ist keine verschlüsselte Backup-Datei vorhanden.");download("binderglow-identitaet.ckkey",identity.backup);toast("Verschlüsseltes Backup heruntergeladen.");break;}
+      case "deleteAccount":modal("Konto dauerhaft löschen","Dein Konto und die zugehörigen Daten werden endgültig gelöscht, soweit keine Aufbewahrungspflichten bestehen. Der private Schlüssel dieses Kontos muss auf dem Gerät vorhanden sein.",notice("Die Löschung ist nicht rückgängig zu machen.","warning")+field('Zur Bestätigung LÖSCHEN eingeben',"confirm",input("confirm","","text","required autocomplete=\"off\""))+submitBtn("Konto löschen"),async f=>{if(formObj(f).confirm!=="LÖSCHEN")throw new Error("Bitte gib LÖSCHEN ein.");
+        if(!state.user?.id)throw new Error("Melde dich zuerst an.");
+        const identity=await keyGet().catch(()=>null);const accountId=await assertIdentity(identity,state.user.id);
+        const {id,challenge}=await api("/api/auth/delete-challenge","POST",{});
+        validateChallenge(id,challenge,"delete",accountId);
+        const signed=await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},identity.privateKey,utf8(challenge));
+        await api("/api/account","DELETE",{id,signature:b64(signed)});await keyDelete().catch(()=>{});await keyDelete("pending").catch(()=>{});state.user=null;closeModal();toast("Konto gelöscht.");location.hash="#home";await renderRoute();});break;
     }
   }
   function stopScan(show=false){
@@ -619,12 +695,12 @@
       if(f.id==="globalSearch"){searchFrom(String(data.q||""));$("#globalQuery").value="";}
       else if(f.id==="catalogForm"){state.catalogFilters={q:String(data.cq||"").trim(),game:String(data.cg||""),sort:String(data.cs||"name")};await renderRoute({scroll:false});}
       else if(f.id==="scanForm"){searchFrom(String(data.scanQuery||""),String(data.scanGame||""));}
-      else if(f.id==="peopleForm"){state.peopleQuery=String(data.peopleQuery||"").trim();await renderRoute({scroll:false});}
+      else if(f.id==="peopleForm"){const query=String(data.peopleQuery||"").trim();if(query.length>64||query&&/[^A-Za-z0-9_.-]/.test(query))throw new Error("Gib einen Alias oder einen vollständigen öffentlichen Schlüssel-Fingerabdruck ein – keine privaten Daten.");state.peopleQuery=query;await renderRoute({scroll:false});}
       else if(f.id==="threadForm"){const handle=String(data.threadHandle||"").trim();if(handle)location.hash="#messages/"+enc(handle);}
       else if(f.id==="messageForm"){await api("/api/community/messages/"+enc(f.dataset.handle),"POST",{body:String(data.messageBody||"").trim()});toast("Nachricht gesendet.");await renderRoute({scroll:false});}
       else if(f.id==="shareForm"){await socialMutation("share",String(data.shareHandle||"").trim());}
       else if(f.id==="reportForm"){await api("/api/community/reports","POST",{handle:String(data.reportHandle||"").trim(),reason:String(data.reportReason||"").trim(),details:String(data.reportDetails||"").trim()});toast("Meldung gespeichert.");await renderRoute({scroll:false});}
-      else if(f.id==="profileForm"){const result=await api("/api/profile","PATCH",{visibility:data.visibility});state.user={...state.user,visibility:data.visibility,...(result.user||{})};toast("Sichtbarkeit gespeichert.");await renderRoute({scroll:false});}
+      else if(f.id==="profileForm"){const handle=String(data.profileHandle||"").trim();const result=await api("/api/profile","PATCH",{visibility:data.visibility,...(handle?{handle}:{})});state.user={...state.user,visibility:data.visibility,...(result.user||{})};toast("Profil gespeichert.");await renderRoute({scroll:false});}
       else if(f.id==="modalForm"&&dialogHandler){$("#modalError").textContent="";await dialogHandler(f);}
     }catch(error){if(f.id==="modalForm"&&$("#modalError"))$("#modalError").textContent=error.message;else toast(error.message,"error");}
     finally{if(b)b.disabled=false;}

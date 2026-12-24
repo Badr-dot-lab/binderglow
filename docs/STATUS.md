@@ -1,4 +1,4 @@
-# Abnahme-Status v0.2.1 und Launch-Blocker
+# Abnahme-Status v0.3.0 und Launch-Blocker
 
 ## Funktionsumfang, der tatsächlich implementiert ist
 
@@ -8,9 +8,12 @@
 - Digitale, atomare Tauschübertragung; Community mit Follows, Blocking, sicherer Nachrichtenberechtigung, Mitteilungen, Feed, Rangliste, Meldungen, Handelsbewertungen. Meldungsqueue braucht operativen Moderator.
 - Streng fail-closed Stripe-Connect-Backend und Bestelloberfläche: reale API-Routen, testisolierte Konfiguration, Checkout-Reservierung, Webhook-Signatur/Nachprüfung, Replay- und Doppeltransfer-Schutz. Kein Fake-Zahlungsabschluss. Live und Sandbox noch nicht gegen tatsächliches Stripe-Konto freigeschaltet.
 - Preisjob und Preisalarme arbeiten ausschließlich mit beobachteten Anbieterpreisen. Hintergrundzeitplan muss im Hosting aktiv eingerichtet und geprüft werden.
-- 17 automatisierte Tests einschließlich Stripe-Mock-Suite und Community-/Preis-/Job-Tests; OCR-Asset-Abruf und OCR-Engine zusätzlich separat im echten Browser geprüft. Kein durchgängiger mobiler Playwright-Run oder externes Security-Audit.
+- 25 automatisierte Tests einschließlich Stripe-Mock-Suite, Kryptographie-Client-Regression, Session-/Alias-/Löschschutz, Community-/Preis-/Job- und Foto-Aufräumtests; OCR-Asset-Abruf und OCR-Engine zusätzlich separat im echten Browser geprüft. Kein durchgängiger mobiler Playwright-Run oder externes Security-Audit.
 
-## Konkrete offene prerequisites für den öffentlichen Betrieb
+- Blau-violettes Albumdesign; Registrierung ohne Alias erzeugte im Browser eine neue Identität, optionaler Alias erfolgreich verändert, öffentliche Fingerabdruckansicht geprüft, schlüsselbestätigte Kontolöschung des isolierten Testkontos bestätigt.
+- Server- und Client-Kanonisierung des Public Keys, strikte Signatur-Challenge-Prüfung, P-256-Systemzufall, Backup-Integritätskontrolle, Sitzungsliste/Widerruf, hostgebundenes HTTPS-Cookie, Rate Limits und atomare doppelte Angebots-Sperre. Persistente Objekt-Löschwarteschlange bei vorübergehendem Storage-Fehler.
+
+## Konkrete offene Voraussetzungen für den öffentlichen Betrieb
 
 | Bereich | Was noch zu erledigen ist |
 |---|---|

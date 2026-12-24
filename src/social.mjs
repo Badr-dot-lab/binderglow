@@ -34,7 +34,7 @@ export async function socialRoute(req,env,ctx){
   const assertUnblocked=async id=>{if(await isSocialBlocked(db,one,me,id))fail(404,'Benutzer nicht verfügbar.');};
   // Public views disclose only explicitly public profiles and active ownership counts.
   if(path===PREFIX+'/users'&&method==='GET'){
-    await gate('directory',90);const q=text(url.searchParams.get('q')||'',30);const rows=await all(db,`SELECT p.id,p.handle,p.visibility,COALESCE((SELECT SUM(c.quantity) FROM collection c WHERE c.user_id=p.id AND c.archived=0 AND c.transferred=0),0) owned_count,EXISTS(SELECT 1 FROM social_follows f WHERE f.follower_id=?1 AND f.followee_id=p.id) following FROM users p WHERE ${publicFilter()} AND p.id!=?1 AND p.handle LIKE ?2 ESCAPE '\\' ORDER BY p.handle COLLATE NOCASE LIMIT 100`,me,escapeLike(q));
+    await gate('directory',90);const q=text(url.searchParams.get('q')||'',80);const rows=await all(db,`SELECT p.id,p.handle,p.visibility,COALESCE((SELECT SUM(c.quantity) FROM collection c WHERE c.user_id=p.id AND c.archived=0 AND c.transferred=0),0) owned_count,EXISTS(SELECT 1 FROM social_follows f WHERE f.follower_id=?1 AND f.followee_id=p.id) following FROM users p WHERE ${publicFilter()} AND p.id!=?1 AND (p.handle LIKE ?2 ESCAPE '\\' OR p.id=?3) ORDER BY p.handle COLLATE NOCASE LIMIT 100`,me,escapeLike(q),q);
     return json({users:rows.map(r=>({...asUser(r),ownedCount:r.owned_count,isFollowing:!!r.following}))});
   }
   if(path===PREFIX+'/leaderboard'&&method==='GET'){
