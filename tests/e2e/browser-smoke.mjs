@@ -5,7 +5,7 @@ const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownlo
 const errors=[];page.on('pageerror',err=>errors.push(err.message));
 const wait=async title=>page.getByRole('heading',{name:title,exact:typeof title==='string'}).waitFor({timeout:15000});
 await page.goto('http://127.0.0.1:8787/',{waitUntil:'domcontentloaded'});
-await wait(/Deine Karten.\s*Dein Universum./);
+await wait(/Deine Karten.\s*Dein Album./);
 assert.ok(await page.locator('#nav a').count()>8);
 await page.screenshot({path:'test-home.png',fullPage:true});
 await page.getByRole('button',{name:'Loslegen',exact:true}).first().click();
@@ -68,7 +68,7 @@ await recoveryPage.locator('#dialog').waitFor({state:'hidden',timeout:15000});
 assert.ok(await recoveryPage.evaluate(async()=>!!(await (await fetch('/api/me')).json()).user),'Recovered account session');
 await recoveryPage.close();
 await page.setViewportSize({width:390,height:844});
-await page.goto('http://127.0.0.1:8787/#home');await wait(/Deine Karten.\s*Dein Universum./);
+await page.goto('http://127.0.0.1:8787/#home');await wait(/Deine Karten.\s*Dein Album./);
 await page.screenshot({path:'test-mobile.png',fullPage:true});
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'mobile layout overflows');
 await page.getByRole('button',{name:'Navigation öffnen'}).click();

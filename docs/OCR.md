@@ -1,6 +1,6 @@
-# CardVestra: local OCR module
+# BinderGlow: local OCR module
 
-This module runs the Tesseract LSTM OCR engine in a browser Web Worker. It extracts text from a photo, not a card identity, grade or authenticity assessment. The card search suggestions must be reviewed by the user. The included English model may misread small text, unusual fonts, glare, non-Latin or non-English languages. Manual search remains available. No photo is transmitted to the server or third-party OCR service; a user-confirmed text query may be submitted to CardVestra's normal catalog endpoint.
+This module runs the Tesseract LSTM OCR engine in a browser Web Worker. It extracts text from a photo, not a card identity, grade or authenticity assessment. The card search suggestions must be reviewed by the user. The included English model may misread small text, unusual fonts, glare, non-Latin or non-English languages. Manual search remains available. No photo is transmitted to the server or third-party OCR service; a user-confirmed text query may be submitted to BinderGlow's normal catalog endpoint.
 
 ## Integration
 
@@ -46,7 +46,7 @@ Main page CSP: `script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect
 
 ## Licenses and attribution
 
-The CardVestra helper is authored application code. Unchanged dependencies are distributed under their own respective licenses and should be accompanied by the license files in `licenses/`, including pinned native submodule license texts and Emscripten 3.1.38 license. A complete effective compiler/runtime link inventory is not published by upstream, as described below.
+The BinderGlow helper is authored application code. Unchanged dependencies are distributed under their own respective licenses and should be accompanied by the license files in `licenses/`, including pinned native submodule license texts and Emscripten 3.1.38 license. A complete effective compiler/runtime link inventory is not published by upstream, as described below.
 
 - Tesseract.js 6.0.1: Apache-2.0, source https://github.com/naptha/tesseract.js/tree/v6.0.1; bundled JS third-party notices shipped in npm package are retained.
 - Tesseract.js-core 6.0.0: Apache-2.0, source https://github.com/naptha/tesseract.js-core/tree/v6.0.0.

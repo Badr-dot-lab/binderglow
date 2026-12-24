@@ -1,4 +1,4 @@
-# CardVestra: Community API
+# BinderGlow: Community API
 
 `social.mjs` exports `socialRoute(req,env,ctx)`: call after the main worker authenticates and validates request origin. It returns `Response` for `/api/community/*`, or `null` for unrelated paths. Required context: `db`, `u` (authenticated user's ID or undefined), `json`, `fail`, `text`, `all`, `one`, `run`, `b`, `requireUser`, `uid`, `iso`, `throttle`. Apply `0003_social.sql` as the next schema migration and include the module in build/deployment.
 

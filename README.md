@@ -1,8 +1,8 @@
-# CardVestra — Sammlerkarten, transparent verwaltet
+# BinderGlow — Sammlerkarten, transparent verwaltet
 
-**Arbeitsname · private Entwicklungsfreigabe · v0.2.0**
+**Gewählter Produktname · private Entwicklungsfreigabe · v0.2.1**
 
-Aus der ersten nutzbaren Version wurde eine erweiterte Trading-Card-Anwendung mit fokussiertem Katalog, lokaler Bilderkennung als Text-Suchhilfe, persistentem Sammelalbum, Marktdaten, Community, digitalem Tausch und bedingt konfigurierbarer Stripe-Connect-Integration. Kein öffentlich freigegebener kommerzieller Marktplatz: tatsächliche Zahlungs- und Rechtsfreigaben fehlen noch. Der endgültige Markenname steht zur Entscheidung.
+Aus der ersten nutzbaren Version wurde eine erweiterte Trading-Card-Anwendung mit fokussiertem Katalog, lokaler Bilderkennung als Text-Suchhilfe, persistentem Sammelalbum, Marktdaten, Community, digitalem Tausch und bedingt konfigurierbarer Stripe-Connect-Integration. Kein öffentlich freigegebener kommerzieller Marktplatz: tatsächliche Zahlungs- und Rechtsfreigaben fehlen noch. BinderGlow wurde als Produktname gewählt; die amtliche Markenprüfung bleibt offen. Der technische Datenbankpfad, der Schlüssel-Speichername und das Export-/Backupformat bleiben aus Kompatibilitätsgründen unverändert.
 
 ## Starten
 

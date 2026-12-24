@@ -1,4 +1,4 @@
-# Abnahme-Status v0.2 und Launch-Blocker
+# Abnahme-Status v0.2.1 und Launch-Blocker
 
 ## Funktionsumfang, der tatsächlich implementiert ist
 
@@ -14,8 +14,8 @@
 
 | Bereich | Was noch zu erledigen ist |
 |---|---|
-| Marke / Domain | Endgültigen Namen wählen, Markenähnlichkeit amtlich und Domain beim Registrar prüfen. |
-| GitHub | Repo unter autorisiertem Konto und Schreibzugriff; Quellcode bereits vorbereitet. |
+| Marke / Domain | Name BinderGlow vom Auftraggeber gewählt. Markenähnlichkeit amtlich und Domain beim Registrar prüfen (vorläufige RDAP-Suche ohne registrierte .de/.com, keine Freigabe). |
+| GitHub | Öffentlicher Quellcode wurde auf GitHub veröffentlicht; CI erfolgreich. |
 | Kartendaten | Union-Arena-Vertrag/API-Key und Rechteprüfung, Bild-/Riot-/Datenlizenzen; verlässliche Grading- und Variantenspezifik, Kursarchive und Währungskurse. Kein jahrzehntelanger nachträglich erfundener Verlauf. |
 | Kamera | OCR funktioniert, aber kein trainierter visueller Kartenklassifikator, exakte automatische Foil-/Grading-Erkennung oder Echtheitsprüfung. |
 | Offizieller Zahlungsbetrieb | Stripe-Connect-Konfiguration, echte Testumgebung + Webhook-Zugang, rechtliche/steuerliche Prüfung, vollständige manuelle Rückerstattungs- und Streitfallprozesse, KYC, Monitoring und operative Verantwortung. |
