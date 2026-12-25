@@ -3,7 +3,7 @@
 export const games=[
  {id:'pokemon',name:'Pokémon TCG',provider:'TCGdex',tier:'core'},
  {id:'magic',name:'Magic: The Gathering',provider:'Scryfall',tier:'core'},
- {id:'yugioh',name:'Yu-Gi-Oh!',provider:'YGOPRODeck',tier:'core'},
+ {id:'yugioh',name:'Yu-Gi-Oh!',provider:'Cardmarket / YGOPRODeck',tier:'core'},
  {id:'one-piece-card-game',name:'One Piece Card Game',provider:'Cardmarket',tier:'core'},
  {id:'disney-lorcana',name:'Disney Lorcana',provider:'Cardmarket',tier:'core'},
  {id:'riftbound',name:'Riftbound',provider:'Cardmarket',tier:'core'},

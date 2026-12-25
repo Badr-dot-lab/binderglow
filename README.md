@@ -1,6 +1,6 @@
 # BinderGlow — Sammlerkarten, transparent verwaltet
 
-**Gewählter Produktname · private Entwicklungsfreigabe · v0.3.0**
+**Gewählter Produktname · private Entwicklungsfreigabe · v0.4.0**
 
 Aus der ersten nutzbaren Version wurde eine erweiterte Trading-Card-Anwendung mit fokussiertem Katalog, lokaler Bilderkennung als Text-Suchhilfe, persistentem Sammelalbum, Marktdaten, Community, digitalem Tausch und bedingt konfigurierbarer Stripe-Connect-Integration. Kein öffentlich freigegebener kommerzieller Marktplatz: tatsächliche Zahlungs- und Rechtsfreigaben fehlen noch. BinderGlow wurde als Produktname gewählt; die amtliche Markenprüfung bleibt offen. Der technische Datenbankpfad, der Schlüssel-Speichername und das Export-/Backupformat bleiben aus Kompatibilitätsgründen unverändert.
 
@@ -37,12 +37,14 @@ Container: `docker compose up --build` (Docker erforderlich). Für externen Betr
 - `public/`: responsives UI; eigene Same-Origin-OCR-Worker- und Assets-Routen. Die vier extern abgerufenen, unveränderlichen OCR-Abhängigkeiten werden serverseitig via SHA-256 geprüft und optional in R2 zwischengespeichert.
 - `src/`: API-Router und modulare Quellen-/Community-/Bewertungs-/Zahlungs-/OCR-/Job-Komponenten.
 - `drizzle/`: versionierte SQL-Migrationen auch für Daten aus v0.1, Fremdschlüssel, Indizes, Trigger und Atomarität. `scripts/db.mjs`: SQLite-Adapter (WAL); D1 für Hosted-Worker. R2 für private Fotos und Katalog-/OCR-Cache.
-- `scripts/refresh-prices.mjs`: lokale Preisjobs; `scripts/backup.mjs`: konsistentes lokales SQLite-Onlinebackup mit Integritätsprüfung. Private Objektdateien getrennt und konsistent verschlüsselt sichern. Für D1/R2 Betreiber-Backupverfahren und Wiederherstellungstests erforderlich.
+- `scripts/refresh-prices.mjs`: lokale Preisjobs; `scripts/backup.mjs`: offline SQLite- und referenzierte Foto-Sicherung mit Prüfsummen, Integritätsprüfung und Wiederherstellung in ein neues Verzeichnis. Siehe [Backup](docs/BACKUP.md). Für D1/R2 ist ein Betreiber-Backupverfahren erforderlich.
 - `tests/`: automatisierte API-, DB-, Auth-, Rechte-, Preisalarm-, Job- und Mock-Zahlungsregressionstests. Browser-Smoke-Suite für isolierte Testdatenbank unter `tests/e2e/`.
 
 ```sh
 npm run refresh-prices
-npm run backup
+BACKUP_OFFLINE=yes npm run backup -- create backups/snapshot-YYYY-MM-DD
+npm run backup -- verify backups/snapshot-YYYY-MM-DD
+npm run backup -- restore backups/snapshot-YYYY-MM-DD recovered-new
 ```
 
 ## Vor öffentlichem Start

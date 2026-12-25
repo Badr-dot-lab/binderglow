@@ -1,0 +1,8 @@
+# Lokales Offline-Backup und Restore
+
+1. Lokale App und Preisjob komplett stoppen, sicherstellen, dass kein anderer Prozess DB oder Objektverzeichnis ändert. Das CLI prüft die Betreiberbestätigung, nicht alle Prozesse. Speicherplatz und restriktive Verzeichnisrechte prüfen.
+2. `mkdir -m 700 -p backups`; `BACKUP_OFFLINE=yes DATABASE_PATH=data/cardvestra.sqlite PHOTO_PATH=data/objects npm run backup -- create backups/snapshot-2026-12-25` in ein noch nicht existierendes Verzeichnis ausführen.
+3. `npm run backup -- verify backups/snapshot-2026-12-25` prüft Datenbankintegrität, Fremdschlüssel, referenzierte Fotos, Größe und SHA-256 aller Dateien. Manifest-Prüfsummen erkennen versehentliche Beschädigung, nicht Angreifer mit Schreibzugang zur Sicherung.
+4. `npm run backup -- restore backups/snapshot-2026-12-25 recovered-new` legt nur ein neues Verzeichnis an; vorhandene Daten bleiben unberührt. Nach dem Kopieren werden Login-Sitzungen und Challenges widerrufen. Starten mit `DATABASE_PATH=recovered-new/database.sqlite PHOTO_PATH=recovered-new/objects npm start`, Nutzer müssen sich erneut mit Geräteschlüssel/verschlüsseltem Schlüsselbackup anmelden. Cache-Objekte werden neu geladen.
+
+Die Sicherung enthält private Kontometadaten, Sammlungen, Nachrichten und Fotos, jedoch keine serverseitig gespeicherten privaten Kontoschlüssel. Sie ist nicht selbst verschlüsselt. Nie in Git, öffentliche Cloudfreigaben oder Chat hochladen. Für produktive Backups verschlüsseltes, getrenntes Storage mit Zugriffskontrolle, Aufbewahrungs-/Löschfristen, Restore-Übungen und geschütztem Schlüsselmanagement verwenden. D1-/R2-Offsite-Backup und Restore auf Hosting-Infrastruktur sind davon getrennt und noch nicht als betriebsbereit nachgewiesen.

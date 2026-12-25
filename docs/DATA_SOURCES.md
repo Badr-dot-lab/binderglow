@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Pokémon | [TCGdex REST/Prices](https://tcgdex.dev/markets-prices) | Implementiert, Live-Abfrage geprüft | Englischer Katalog; Cardmarket EUR und TCGplayer USD, sofern vorhanden. Preisindikationen, keine Kaufgarantie. |
 | Magic | [Scryfall](https://scryfall.com/docs/api) | Implementiert, Live-Abfrage geprüft | Einzelne Druckvarianten; Preise bei verfügbaren Quellen (normal/foil/etched). Keine abgeschlossenen Verkäufe abgeleitet. |
-| Yu-Gi-Oh! | [YGOPRODeck](https://ygoprodeck.com/api-guide/) | Implementiert, Live-Abfrage geprüft | Kartentyp, nicht eindeutige Druckvariante. Keine Preise als exakter Marktwert gespeichert, keine Hotlinks zu Bildern. |
+| Yu-Gi-Oh! | [Cardmarket Produktliste](https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_3.json), [Preisguide](https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_3.json); ältere IDs: [YGOPRODeck](https://ygoprodeck.com/api-guide/) | Live-Abfrage und Preis-Refresh geprüft | Eindeutige Cardmarket-Produkt-ID pro Anbieterdruck, Markttrend in EUR, Set-ID; keine erfundene Seltenheit/Sprache/Kartennummer, keine Bildrechte. Ältere Typ-IDs bleiben ohne Druckpreis erhalten. |
 | Diverse Spiele | [Cardmarket öffentliche Price Guides](https://www.cardmarket.com/en/Magic/Data/Price-Guide), [Ankündigung](https://news.cardmarket.com/en/Lorcana/were-making-the-price-guide-and-product-catalogue-available-for-download) | Für 8 TCGs implementiert und live geprüft | Tagesdaten und Produktkatalog; direkte API-Neuanmeldungen eingeschränkt. |
 | Magic Historie | [MTGJSON](https://mtgjson.com/downloads/all-files/) | Nicht integriert | 90-Tage-Archiv, sehr große Dateien; Streaming-Import und Scryfall-ID-Mapping möglich. |
 | Multi-TCG | [Scrydex](https://scrydex.com/docs) | Nicht integriert | Konto, API-Key/Team-ID und kostenpflichtige Stufe nötig. Bilderkennung und historische/Grading-Preise möglich. |
@@ -37,3 +37,6 @@ Die zusätzliche Cardmarket-Integration nutzt ausschließlich ausdrücklich für
 | Digimon | 17 | 9.895 |
 
 Union Arena bleibt manuell; [API TCG](https://docs.apitcg.com/) bzw. [JustTCG](https://www.justtcg.com/supported-games) erfordern Zugang und Prüfung ihres Lizenzumfangs. Riot verlangt app-spezifische Freigaben für seine IP ([Riftbound Developer Policy](https://developer.riotgames.com/policies/riftbound)); hier werden vorerst ausschließlich Cardmarket-Fakten ohne Riot-Assets bereitgestellt. Öffentlich-kommerzielle Freigabe gesondert klären. Der Cache ist tagesbezogen, nicht als Echtzeit-Verkaufspreis zu verstehen.
+
+### Große Yu-Gi-Oh!-Dateien
+Stand 25.12.2026: Produktliste 14,95 MB, Preisguide 17,78 MB. Zeilenweiser JSON-Parser mit 24 MiB Obergrenze und täglich validiertem Cache; exakte Verknüpfung über `idProduct`, nicht über Kartenname. Pro Suche bis 120 Produktkandidaten; Preisfiltersuche, Set-ID, weitere Metadaten und 24er-Seiten beziehen sich auf die begrenzten geladenen Treffer. Keine vollständige Katalog- oder Endpreisgarantie.
